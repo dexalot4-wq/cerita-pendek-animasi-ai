@@ -36,7 +36,22 @@ STORY = (
 )
 
 
+# The bounty caps entries at 1000 characters; fail loudly rather than
+# silently submitting an over- or under-length story.
+MIN_STORY_CHARS = 1
+MAX_STORY_CHARS = 1000
+
+
+def validate_story(story: str) -> None:
+    if not MIN_STORY_CHARS <= len(story) <= MAX_STORY_CHARS:
+        raise ValueError(
+            f"story length {len(story)} outside allowed range "
+            f"{MIN_STORY_CHARS}..{MAX_STORY_CHARS} characters"
+        )
+
+
 def main() -> int:
+    validate_story(STORY)
     out_dir = "/output" if os.path.isdir("/output") else "."
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
